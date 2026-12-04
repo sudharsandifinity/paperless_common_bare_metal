@@ -35,15 +35,11 @@ services:
     restart: unless-stopped
     volumes:
       - pgdata:/var/lib/postgresql
-    environment:
-      POSTGRES_DB: mydocs
-      POSTGRES_USER: sudharsan-docs
-      POSTGRES_PASSWORD: 958402RT71
   webserver:
     build:
         context: .
         dockerfile: Dockerfile
-    image: sudharsan18/mydocs:1.0
+    image: sudharsan18/mydocs:3.3.4
     restart: unless-stopped
     depends_on:
       - db
