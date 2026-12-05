@@ -322,7 +322,7 @@ describe('AppFrameComponent', () => {
     ).toBe('Reactive title')
   })
 
-  it('should check for update if enabled', () => {
+  it('should not check for updates even if enabled (HLB-DMS)', () => {
     const updateCheckSpy = jest.spyOn(remoteVersionService, 'checkForUpdates')
     updateCheckSpy.mockImplementation(() => {
       return of({
@@ -332,7 +332,7 @@ describe('AppFrameComponent', () => {
     })
     settingsService.set(SETTINGS_KEYS.UPDATE_CHECKING_ENABLED, true)
     component.ngOnInit()
-    expect(updateCheckSpy).toHaveBeenCalled()
+    expect(updateCheckSpy).not.toHaveBeenCalled()
     fixture.detectChanges()
     // HLB-DMS: the sidebar shows a fixed footer instead of the update notice
     expect(fixture.nativeElement.textContent).not.toContain('Update available')

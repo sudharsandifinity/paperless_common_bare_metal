@@ -206,9 +206,7 @@ export class AppFrameComponent
     this.lastScrollY = window.scrollY
     this.detectClassicScrollbars()
 
-    if (this.settingsService.get(SETTINGS_KEYS.UPDATE_CHECKING_ENABLED)) {
-      this.checkForUpdates()
-    }
+    // HLB-DMS: update checking (GitHub release lookup) is disabled
     if (
       this.permissionsService.currentUserCan(
         PermissionAction.View,
