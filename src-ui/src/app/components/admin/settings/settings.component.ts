@@ -224,7 +224,10 @@ export class SettingsComponent
   }
 
   public readonly documentDetailFieldOptions = documentDetailFieldOptions
-  public readonly sidebarItemOptions = HIDEABLE_SIDEBAR_ITEM_IDS.map((id) => ({
+  // HLB-DMS: the Documentation sidebar link is removed, so don't offer a toggle for it
+  public readonly sidebarItemOptions = HIDEABLE_SIDEBAR_ITEM_IDS.filter(
+    (id) => id !== HideableSidebarItemID.Documentation
+  ).map((id) => ({
     id,
     label: sidebarItemLabels[id],
   }))

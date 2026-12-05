@@ -193,4 +193,9 @@ describe('ConfigComponent', () => {
       'remote_ocr_mode',
     ])
   })
+
+  it('should hide the AI settings category (HLB-DMS)', () => {
+    expect(component.optionCategories).not.toContain(ConfigCategory.AI)
+    expect(component.optionCategories).toContain(ConfigCategory.General)
+  })
 })

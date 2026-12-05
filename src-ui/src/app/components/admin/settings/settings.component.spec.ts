@@ -453,4 +453,10 @@ describe('SettingsComponent', () => {
     ).toHaveLength(0)
     expect(component.isDocumentDetailFieldShown(field)).toBeTruthy()
   })
+
+  it('should not offer a Documentation sidebar toggle (HLB-DMS)', () => {
+    const ids = component.sidebarItemOptions.map((o) => o.id)
+    expect(ids).not.toContain(HideableSidebarItemID.Documentation)
+    expect(ids).toContain(HideableSidebarItemID.Dashboard)
+  })
 })

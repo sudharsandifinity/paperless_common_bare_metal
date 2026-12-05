@@ -72,7 +72,10 @@ export class ConfigComponent
   public externallyConfiguredVariables = new Set<string>()
 
   get optionCategories(): string[] {
-    return Object.values(ConfigCategory)
+    // HLB-DMS: hide the AI settings tab
+    return Object.values(ConfigCategory).filter(
+      (category) => category !== ConfigCategory.AI
+    )
   }
 
   getCategorySections(category: string): string[] {

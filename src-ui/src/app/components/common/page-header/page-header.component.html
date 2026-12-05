@@ -21,11 +21,7 @@
           <pngx-bs-icon name="question-circle"></pngx-bs-icon>
         </button>
         <ng-template #infoPopover>
-          <p [class.mb-0]="!infoLink()" [innerHTML]="info()"></p>
-          @if (infoLink()) {
-            <a href="https://docs.paperless-ngx.com/{{infoLink()}}" target="_blank" referrerpolicy="noopener noreferrer" i18n>Read more</a>
-            <pngx-bs-icon class="ms-1" width=".8em" height=".8em" name="box-arrow-up-right"></pngx-bs-icon>
-          }
+          <p class="mb-0" [innerHTML]="info()"></p>
         </ng-template>
       }
       @if (loading()) {

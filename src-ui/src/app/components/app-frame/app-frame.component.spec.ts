@@ -334,7 +334,9 @@ describe('AppFrameComponent', () => {
     component.ngOnInit()
     expect(updateCheckSpy).toHaveBeenCalled()
     fixture.detectChanges()
-    expect(fixture.nativeElement.textContent).toContain('Update available')
+    // HLB-DMS: the sidebar shows a fixed footer instead of the update notice
+    expect(fixture.nativeElement.textContent).not.toContain('Update available')
+    expect(fixture.nativeElement.textContent).toContain('© HLB-DMS')
   })
 
   it('should check not for update if disabled', () => {
@@ -436,7 +438,7 @@ describe('AppFrameComponent', () => {
 
     expect(
       fixture.nativeElement.querySelectorAll('pngx-input-switch').length
-    ).toBe(6)
+    ).toBe(5) // HLB-DMS: no Documentation sidebar item
     expect(
       fixture.nativeElement.querySelector('[routerLink="dashboard"]')
         .parentElement.classList

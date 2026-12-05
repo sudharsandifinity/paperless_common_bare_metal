@@ -34,13 +34,19 @@ describe('LogoComponent', () => {
   })
 
   it('should support setting height', () => {
-    expect(fixture.debugElement.query(By.css('svg')).attributes.style).toEqual(
+    expect(fixture.debugElement.query(By.css('img')).attributes.style).toEqual(
       'height:6em'
     )
     fixture.componentRef.setInput('height', '10em')
     fixture.detectChanges()
-    expect(fixture.debugElement.query(By.css('svg')).attributes.style).toEqual(
+    expect(fixture.debugElement.query(By.css('img')).attributes.style).toEqual(
       'height:10em'
+    )
+  })
+
+  it('should show the HLB logo by default', () => {
+    expect(fixture.debugElement.query(By.css('img')).attributes.src).toEqual(
+      'assets/HLB-logo.png'
     )
   })
 
