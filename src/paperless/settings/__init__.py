@@ -354,7 +354,7 @@ SOCIAL_ACCOUNT_MFA_TRUSTED_AMR = get_list_from_env(
 
 HEADLESS_TOKEN_STRATEGY = "paperless.adapter.DrfTokenStrategy"
 
-MFA_TOTP_ISSUER = "Paperless-ngx"
+MFA_TOTP_ISSUER = "HLB-DMS"
 
 ACCOUNT_EMAIL_SUBJECT_PREFIX = "[HLB-DMS] "
 
