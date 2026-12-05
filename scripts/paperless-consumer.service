@@ -1,12 +1,13 @@
 [Unit]
-Description=Paperless consumer
+Description=HLB-DMS (Paperless) consumer
 Requires=redis.service
 
 [Service]
 User=sudharsans
 #Group=paperless
 WorkingDirectory=/home/sudharsans/projects/configWithDocker/src
-ExecStart=/home/sudharsans/projects/configWithDocker/.venv/bin/python manage.py document_consumer
+Environment=PAPERLESS_CONFIGURATION_PATH=/home/sudharsans/projects/configWithDocker/paperless-hlb.conf
+ExecStart=/home/sudharsans/projects/configWithDocker/.venv-hlb/bin/python manage.py document_consumer
 
 [Install]
 WantedBy=multi-user.target

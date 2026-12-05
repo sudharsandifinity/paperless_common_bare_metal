@@ -1,0 +1,52 @@
+# HLB-DMS (paperless-ngx v3.5.1 with HLB branding)
+#
+# Build the image from this branch:   docker compose build
+# Start:                              docker compose up -d
+#
+# Database credentials are NOT stored in this file. Set them before running,
+# e.g. in your shell or in an untracked file passed with --env-file:
+#   HLB_DB_NAME, HLB_DB_USER, HLB_DB_PASSWORD
+# Other settings (e.g. PAPERLESS_SECRET_KEY) go in docker-compose.env, which is git-ignored.
+services:
+  broker:
+    image: docker.io/valkey/valkey:9-alpine
+    restart: unless-stopped
+    volumes:
+      - redisdata:/data
+  db:
+    image: docker.io/library/postgres:18
+    restart: unless-stopped
+    volumes:
+      - pgdata:/var/lib/postgresql
+    environment:
+      POSTGRES_DB: ${HLB_DB_NAME:-hlbdocs}
+      POSTGRES_USER: ${HLB_DB_USER:?set HLB_DB_USER}
+      POSTGRES_PASSWORD: ${HLB_DB_PASSWORD:?set HLB_DB_PASSWORD}
+  webserver:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: hlb-dms:3.5.1
+    restart: unless-stopped
+    depends_on:
+      - db
+      - broker
+    ports:
+      - "8000:8000"
+    volumes:
+      - data:/usr/src/paperless/data
+      - media:/usr/src/paperless/media
+      - ./export:/usr/src/paperless/export
+      - ./consume:/usr/src/paperless/consume
+    env_file: docker-compose.env
+    environment:
+      PAPERLESS_REDIS: redis://broker:6379
+      PAPERLESS_DBHOST: db
+      PAPERLESS_DBNAME: ${HLB_DB_NAME:-hlbdocs}
+      PAPERLESS_DBUSER: ${HLB_DB_USER:?set HLB_DB_USER}
+      PAPERLESS_DBPASS: ${HLB_DB_PASSWORD:?set HLB_DB_PASSWORD}
+volumes:
+  data:
+  media:
+  pgdata:
+  redisdata:

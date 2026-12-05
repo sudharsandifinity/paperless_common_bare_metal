@@ -1,5 +1,5 @@
 [Unit]
-Description=Paperless webserver
+Description=HLB-DMS (Paperless) webserver
 After=network.target
 Wants=network.target
 Requires=redis.service
@@ -9,6 +9,7 @@ Requires=redis.service
 User=sudharsans
 #Group=paperless
 WorkingDirectory=/home/sudharsans/projects/configWithDocker/src
+Environment=PAPERLESS_CONFIGURATION_PATH=/home/sudharsans/projects/configWithDocker/paperless-hlb.conf
 
 Environment=GRANIAN_HOST=::
 Environment=GRANIAN_PORT=8000
@@ -23,7 +24,7 @@ ExecStart=/bin/sh -c '\
   [ -n "$PAPERLESS_WEBSERVER_WORKERS" ] && export GRANIAN_WORKERS=$PAPERLESS_WEBSERVER_WORKERS; \
   # URL path prefix: only set if PAPERLESS_FORCE_SCRIPT_NAME exists \
   [ -n "$PAPERLESS_FORCE_SCRIPT_NAME" ] && export GRANIAN_URL_PATH_PREFIX=$PAPERLESS_FORCE_SCRIPT_NAME; \
-  exec /home/sudharsans/projects/configWithDocker/.venv/bin/granian --interface asginl --ws --loop uvloop "paperless.asgi:application"'
+  exec /home/sudharsans/projects/configWithDocker/.venv-hlb/bin/granian --interface asginl --ws --loop uvloop "paperless.asgi:application"'
 
 [Install]
 WantedBy=multi-user.target

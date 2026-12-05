@@ -1,12 +1,13 @@
 [Unit]
-Description=Paperless Celery Workers
+Description=HLB-DMS (Paperless) Celery Workers
 Requires=redis.service
 
 [Service]
 User=sudharsans
 #Group=paperless
 WorkingDirectory=/home/sudharsans/projects/configWithDocker/src
-ExecStart=/home/sudharsans/projects/configWithDocker/.venv/bin/celery --app paperless worker --loglevel INFO
+Environment=PAPERLESS_CONFIGURATION_PATH=/home/sudharsans/projects/configWithDocker/paperless-hlb.conf
+ExecStart=/home/sudharsans/projects/configWithDocker/.venv-hlb/bin/celery --app paperless worker --loglevel INFO
 
 [Install]
 WantedBy=multi-user.target
