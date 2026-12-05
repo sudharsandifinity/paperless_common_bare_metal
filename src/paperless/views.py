@@ -403,10 +403,6 @@ class GenerateAuthTokenView(GenericAPIView[Any]):
 @extend_schema_view(
     list=extend_schema(
         description="Get the application configuration",
-        external_docs={
-            "description": "Application Configuration",
-            "url": "https://docs.paperless-ngx.com/configuration/",
-        },
     ),
 )
 class ApplicationConfigurationViewSet(ModelViewSet[ApplicationConfiguration]):

@@ -1,4 +1,5 @@
 import pytest
+from django.contrib.auth.models import User
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from drf_spectacular.generators import SchemaGenerator
@@ -14,6 +15,29 @@ def api_schema():
 
 class TestApiSchema(APITestCase):
     ENDPOINT = "/api/schema/"
+
+    def setUp(self) -> None:
+        super().setUp()
+        # HLB-DMS: the API docs require a logged-in user
+        self.user = User.objects.create_user(username="schema-reader")
+        self.client.force_authenticate(user=self.user)
+
+    def test_schema_requires_login(self) -> None:
+        """
+        HLB-DMS: anonymous visitors cannot read the API schema or docs page
+        """
+        self.client.force_authenticate(user=None)
+        for url in (self.ENDPOINT, self.ENDPOINT + "view/"):
+            response = self.client.get(url)
+            self.assertIn(
+                response.status_code,
+                (status.HTTP_401_UNAUTHORIZED, status.HTTP_403_FORBIDDEN),
+            )
+
+    def test_schema_is_branded(self) -> None:
+        response = self.client.get(self.ENDPOINT, {"format": "json"})
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.json()["info"]["title"], "HLB-DMS REST API")
 
     def test_valid_schema(self) -> None:
         """

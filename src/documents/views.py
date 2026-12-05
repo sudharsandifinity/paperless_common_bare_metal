@@ -3169,10 +3169,6 @@ class DocumentOperationPermissionMixin(PassUserMixin, DocumentSelectionMixin):
     post=extend_schema(
         operation_id="bulk_edit",
         description="Perform a bulk edit operation on a list of documents",
-        external_docs={
-            "description": "Further documentation",
-            "url": "https://docs.paperless-ngx.com/api/#bulk-editing",
-        },
         responses={
             200: inline_serializer(
                 name="BulkEditDocumentsResult",
@@ -3435,10 +3431,6 @@ class RemovePasswordDocumentsView(DocumentOperationPermissionMixin):
 @extend_schema_view(
     post=extend_schema(
         description="Upload a document via the API",
-        external_docs={
-            "description": "Further documentation",
-            "url": "https://docs.paperless-ngx.com/api/#file-uploads",
-        },
         responses={
             (200, "application/json"): OpenApiTypes.STR,
         },
@@ -4316,7 +4308,7 @@ class UiSettingsView(GenericAPIView[Any]):
 
 @extend_schema_view(
     get=extend_schema(
-        description="Get the current version of the Paperless-NGX server",
+        description="Get the current version of the HLB-DMS server",
         responses={
             (200, "application/json"): OpenApiTypes.OBJECT,
         },
@@ -4917,7 +4909,7 @@ class SharedLinkView(View):
 
         response = FileResponse(file_path.open("rb"), content_type="application/zip")
         short_slug = bundle.slug[:12]
-        download_name = f"paperless-share-{short_slug}.zip"
+        download_name = f"hlb-dms-share-{short_slug}.zip"
         filename_normalized = (
             normalize("NFKD", download_name)
             .encode(
@@ -4995,10 +4987,6 @@ def serve_file(
     post=extend_schema(
         operation_id="bulk_edit_objects",
         description="Perform a bulk edit operation on a list of objects",
-        external_docs={
-            "description": "Further documentation",
-            "url": "https://docs.paperless-ngx.com/api/#objects",
-        },
         responses={
             200: inline_serializer(
                 name="BulkEditResult",
@@ -5232,7 +5220,7 @@ class CustomFieldViewSet(PermissionsAwareDocumentCountMixin, ModelViewSet[Custom
 
 @extend_schema_view(
     get=extend_schema(
-        description="Get the current system status of the Paperless-NGX server",
+        description="Get the current system status of the HLB-DMS server",
         responses={
             (200, "application/json"): inline_serializer(
                 name="SystemStatus",

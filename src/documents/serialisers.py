@@ -2337,7 +2337,7 @@ class PostDocumentSerializer(serializers.Serializer[dict[str, Any]]):
     )
 
     from_webui = serializers.BooleanField(
-        label="Documents are from Paperless-ngx WebUI",
+        label="Documents are from HLB-DMS WebUI",
         write_only=True,
         required=False,
     )

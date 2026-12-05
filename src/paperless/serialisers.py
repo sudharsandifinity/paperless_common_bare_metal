@@ -257,7 +257,7 @@ class ApplicationConfigurationSerializer(
             reserved = sorted(OCR_RESERVED_USER_ARGS & value.keys())
             if reserved:
                 raise serializers.ValidationError(
-                    f"user_args may not set arguments managed by paperless: "
+                    f"user_args may not set arguments managed by HLB-DMS: "
                     f"{', '.join(reserved)}.",
                 )
         return value

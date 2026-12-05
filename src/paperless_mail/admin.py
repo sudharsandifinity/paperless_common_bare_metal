@@ -58,7 +58,7 @@ class MailRuleAdmin(GuardedModelAdmin):
             _("Filter"),
             {
                 "description": _(
-                    "Paperless will only process mails that match ALL of the "
+                    "HLB-DMS will only process mails that match ALL of the "
                     "filters given below.",
                 ),
                 "fields": (
@@ -91,7 +91,7 @@ class MailRuleAdmin(GuardedModelAdmin):
                 "description": _(
                     "Assign metadata to documents consumed from this rule "
                     "automatically. If you do not assign tags, types or "
-                    "correspondents here, paperless will still process all "
+                    "correspondents here, HLB-DMS will still process all "
                     "matching rules that you have defined.",
                 ),
                 "fields": (
